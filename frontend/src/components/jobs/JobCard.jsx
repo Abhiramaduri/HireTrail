@@ -140,28 +140,33 @@ export const JobCard = ({
       )}
 
       {/* Bottom Footer: Salary and Action */}
-      <div className="flex items-center justify-between gap-2 mt-5 pt-4 border-t border-sand-border/70 text-xs">
-        <div className="flex items-center gap-1.5 text-wine-deep font-bold">
-          {SalaryIcon ? (
-            <SalaryIcon className="w-4 h-4 text-wine-burgundy flex-shrink-0" />
+      <div className="flex flex-wrap items-center justify-between gap-2 mt-5 pt-4 border-t border-sand-border/70 text-xs">
+        <div className="flex items-center gap-1 text-wine-deep font-bold whitespace-nowrap">
+          {formattedSalary.startsWith(currencyInfo.symbol) ? (
+            <>
+              <span className="text-wine-burgundy">{currencyInfo.symbol}</span>
+              <span>{formattedSalary.slice(currencyInfo.symbol.length).trim()}</span>
+            </>
           ) : (
-            <span className="text-xs font-bold text-wine-burgundy">
-              {currencyInfo.symbol}
-            </span>
+            <>
+              {SalaryIcon && (
+                <SalaryIcon className="w-3.5 h-3.5 text-wine-burgundy flex-shrink-0" />
+              )}
+              <span>{formattedSalary}</span>
+            </>
           )}
-          <span>{formattedSalary}</span>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 flex-shrink-0">
           {postedDate && (
-            <span className="text-ink-subtle flex items-center gap-1">
-              <Calendar className="w-3.5 h-3.5" />
-              {postedDate}
+            <span className="text-ink-subtle inline-flex items-center gap-1 whitespace-nowrap">
+              <Calendar className="w-3.5 h-3.5 flex-shrink-0" />
+              <span>{postedDate}</span>
             </span>
           )}
           <Link
             to={`/jobs/${job.slug}`}
-            className="font-semibold text-wine-deep hover:text-wine-burgundy hover:underline inline-flex items-center"
+            className="font-semibold text-wine-deep hover:text-wine-burgundy hover:underline inline-flex items-center whitespace-nowrap flex-shrink-0"
           >
             View Details &rarr;
           </Link>

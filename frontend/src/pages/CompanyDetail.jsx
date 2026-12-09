@@ -120,6 +120,7 @@ export const CompanyDetail = () => {
       });
     }
     setIsReviewModalOpen(true);
+
   };
 
   const handleSubmitReview = async (e) => {

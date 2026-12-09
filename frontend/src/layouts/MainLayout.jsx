@@ -6,7 +6,7 @@ import CustomToaster from '../components/common/Toast';
 
 export const MainLayout = () => {
   return (
-    <div className="min-h-screen flex flex-col bg-sand-canvas text-ink-charcoal selection:bg-wine-deep selection:text-white">
+    <div className="min-h-screen flex flex-col bg-sand-canvas text-ink-charcoal selection:bg-brand-azure selection:text-white">
       <CustomToaster />
       <Navbar />
       <main className="flex-grow">

@@ -53,34 +53,23 @@ export const Home = () => {
   };
 
   return (
-    <div className="space-y-20 pb-16">
+    <div className="space-y-16 pb-16">
       {/* Hero Section */}
-      <section className="relative pt-12 pb-20 md:pt-20 md:pb-28 overflow-hidden bg-sand-canvas">
+      <section className="relative pt-14 pb-0 md:pt-20 md:pb-0 overflow-hidden bg-sand-canvas">
         {/* Subtle decorative radial glow */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-wine-tint/70 rounded-full blur-3xl pointer-events-none -z-10" />
 
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-          {/* Editorial Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-wine-tint border border-wine-burgundy/20 text-xs font-bold text-wine-deep shadow-xs animate-fade-in">
-            <Sparkles className="w-3.5 h-3.5 text-wine-burgundy" />
-            <span>The Curated Career Marketplace for Visionaries</span>
-          </div>
-
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           {/* Heading */}
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-wine-deep tracking-tight leading-[1.12]">
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-normal text-wine-deep tracking-tight leading-[1.12]">
             Where Exceptional Talent Meets <br className="hidden sm:inline" />
             <span className="italic font-normal text-wine-burgundy">Uncompromising Ambition.</span>
           </h1>
 
-          {/* Subheading */}
-          <p className="max-w-2xl mx-auto text-base sm:text-lg text-ink-muted leading-relaxed">
-            Discover verified leadership, engineering, and creative positions with transparent compensation and high-impact teams.
-          </p>
-
           {/* Search Bar Panel */}
           <form
             onSubmit={handleSearchSubmit}
-            className="mt-10 bg-white p-3 sm:p-4 rounded-2xl shadow-wine-md border border-sand-border grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-10 gap-3 text-left max-w-4xl mx-auto"
+            className="mt-12 md:mt-16 bg-white p-3 sm:p-4 rounded-2xl shadow-wine-md border border-sand-border grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-10 gap-3 text-left max-w-4xl mx-auto"
           >
             {/* Keyword Input */}
             <div className="sm:col-span-1 lg:col-span-4 flex items-center gap-2.5 px-3 py-1.5 border-b sm:border-b-0 sm:border-r border-sand-border/80">
@@ -90,7 +79,7 @@ export const Home = () => {
                 placeholder="Job title, keywords, or role..."
                 value={keyword}
                 onChange={(e) => setKeyword(e.target.value)}
-                className="w-full text-xs sm:text-sm text-ink-charcoal placeholder:text-ink-subtle focus:outline-none"
+                className="w-full bg-transparent text-xs sm:text-sm text-ink-charcoal placeholder:text-ink-subtle focus:outline-none"
               />
             </div>
 
@@ -102,7 +91,7 @@ export const Home = () => {
                 placeholder="City or Remote..."
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
-                className="w-full text-xs sm:text-sm text-ink-charcoal placeholder:text-ink-subtle focus:outline-none"
+                className="w-full bg-transparent text-xs sm:text-sm text-ink-charcoal placeholder:text-ink-subtle focus:outline-none"
               />
             </div>
 
@@ -133,7 +122,7 @@ export const Home = () => {
           </form>
 
           {/* Quick Search Tag Suggestions */}
-          <div className="pt-2 flex flex-wrap items-center justify-center gap-2 text-xs text-ink-muted">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs text-ink-muted">
             <span className="font-semibold text-wine-burgundy">Popular:</span>
             {['Software Engineer', 'Product Designer', 'Remote', 'Data Science', 'Engineering Manager'].map((t) => (
               <button
@@ -309,17 +298,17 @@ export const Home = () => {
       {/* Employer CTA Banner */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="wine-gradient-bg rounded-3xl p-8 sm:p-12 text-white relative overflow-hidden shadow-wine-lg">
-          <div className="absolute right-0 top-0 translate-x-1/4 -translate-y-1/4 w-96 h-96 bg-wine-burgundy/40 rounded-full blur-2xl pointer-events-none" />
+          <div className="absolute right-0 top-0 translate-x-1/4 -translate-y-1/4 w-96 h-96 bg-brand-azure/30 rounded-full blur-2xl pointer-events-none" />
 
           <div className="max-w-2xl space-y-5 relative z-10">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-wine-tint bg-white/10 px-3 py-1 rounded-full backdrop-blur-sm">
-              <Sparkles className="w-3.5 h-3.5" /> For Visionary Employers
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white bg-brand-azure/25 border border-brand-azure/40 px-3 py-1 rounded-full backdrop-blur-sm">
+              <Sparkles className="w-3.5 h-3.5 text-brand-azure" /> For Visionary Employers
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-sand-canvas">
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
               Hiring top-tier talent? <br />
               Post an opportunity in under 2 minutes.
             </h2>
-            <p className="text-sm text-sand-border leading-relaxed">
+            <p className="text-sm text-white/80 leading-relaxed">
               Reach thousands of pre-screened senior engineers, executives, and designers. Leverage full-cycle applicant tracking and integrated video interview scheduling.
             </p>
 
@@ -328,13 +317,13 @@ export const Home = () => {
                 variant="secondary"
                 size="lg"
                 onClick={() => navigate('/register?role=employer')}
-                className="bg-white text-wine-deep hover:bg-sand-surface"
+                className="bg-[#FFFFFF] text-[#131112] hover:bg-[#EAF5FE]"
               >
                 Post an Opportunity
               </Button>
               <Link
                 to="/companies"
-                className="text-xs font-semibold text-sand-canvas hover:underline flex items-center gap-1"
+                className="text-xs font-semibold text-white hover:text-[#EAF5FE] hover:underline flex items-center gap-1"
               >
                 Learn more about our employer tools &rarr;
               </Link>

@@ -40,8 +40,8 @@ export const Navbar = () => {
   const navLinkClasses = ({ isActive }) =>
     `flex items-center gap-2 text-sm font-medium transition-colors py-1.5 px-3 rounded-lg ${
       isActive
-        ? 'text-wine-deep bg-wine-tint font-semibold shadow-xs'
-        : 'text-ink-muted hover:text-wine-deep hover:bg-sand-border/30'
+        ? 'text-brand-azureDark bg-brand-azureTint font-semibold shadow-xs dark:bg-[#142838] dark:text-[#279AF1]'
+        : 'text-ink-muted hover:text-brand-obsidian hover:bg-brand-azureTint/50 dark:hover:text-white dark:hover:bg-[#142838]/60'
     }`;
 
   return (
@@ -50,11 +50,11 @@ export const Navbar = () => {
         {/* Brand Logo */}
         <Link to="/" className="flex items-center gap-3 group">
           <div className="w-10 h-10 rounded-xl wine-gradient-bg flex items-center justify-center text-white shadow-wine-sm transition-transform duration-300 group-hover:scale-105">
-            <Briefcase className="w-5 h-5 text-sand-canvas" />
+            <Briefcase className="w-5 h-5 text-white" />
           </div>
           <div className="flex flex-col">
             <span className="font-display text-2xl font-bold tracking-tight text-wine-deep leading-none">
-              JobCrest
+              Job<span className="text-brand-azure">Crest</span>
             </span>
             <span className="text-[10px] uppercase tracking-widest text-ink-muted font-semibold mt-0.5">
               Executive & Tech

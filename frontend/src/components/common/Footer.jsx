@@ -1,20 +1,20 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Briefcase, ArrowRight, ShieldCheck, Sparkles } from 'lucide-react';
+import { Briefcase, ShieldCheck } from 'lucide-react';
 
 export const Footer = () => {
   return (
     <footer className="bg-sand-canvas border-t border-sand-border pt-16 pb-12 mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-5 gap-10 pb-12 border-b border-sand-border">
+        <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-4 gap-10 pb-12 border-b border-sand-border">
           {/* Brand Column */}
-          <div className="lg:col-span-2 space-y-4">
+          <div className="md:col-span-2 lg:col-span-2 space-y-4">
             <Link to="/" className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-xl wine-gradient-bg flex items-center justify-center text-white shadow-wine-sm">
-                <Briefcase className="w-4 h-4 text-sand-canvas" />
+                <Briefcase className="w-4 h-4 text-white" />
               </div>
               <span className="font-display text-2xl font-bold tracking-tight text-wine-deep">
-                JobCrest
+                Job<span className="text-brand-azure">Crest</span>
               </span>
             </Link>
             <p className="text-sm text-ink-muted leading-relaxed max-w-sm">
@@ -83,42 +83,20 @@ export const Footer = () => {
               </li>
             </ul>
           </div>
-
-          {/* Editorial Newsletter */}
-          <div className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-wine-deep flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-wine-burgundy" />
-              Talent Dispatch
-            </h4>
-            <p className="text-xs text-ink-muted">
-              Receive a weekly digest of hand-picked roles and executive career market insights.
-            </p>
-            <form onSubmit={(e) => { e.preventDefault(); alert('Subscribed to JobCrest Talent Dispatch!'); }} className="space-y-2">
-              <div className="relative">
-                <input
-                  type="email"
-                  placeholder="Enter your email"
-                  required
-                  className="w-full bg-white border border-sand-border rounded-xl px-3.5 py-2 text-xs text-ink-charcoal placeholder:text-ink-subtle focus:outline-none focus:border-wine-deep"
-                />
-              </div>
-              <button
-                type="submit"
-                className="w-full bg-wine-deep text-white text-xs font-medium py-2 rounded-xl hover:bg-wine-burgundy transition-all flex items-center justify-center gap-1.5 shadow-wine-sm"
-              >
-                Subscribe <ArrowRight className="w-3 h-3" />
-              </button>
-            </form>
-          </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-ink-subtle gap-4">
-          <p>© {new Date().getFullYear()} JobCrest Inc. Powered by Django REST Framework & Vite + React.</p>
-          <div className="flex items-center gap-6">
-            <span className="hover:text-wine-deep cursor-pointer">Privacy Policy</span>
-            <span className="hover:text-wine-deep cursor-pointer">Terms of Service</span>
-            <span className="hover:text-wine-deep cursor-pointer">Security Standards</span>
+        <div className="pt-8 flex items-center justify-center sm:justify-end text-xs text-ink-subtle gap-6">
+          <div className="flex flex-wrap items-center gap-6">
+            <Link to="/privacy-policy" className="hover:text-wine-deep transition-colors">
+              Privacy Policy
+            </Link>
+            <Link to="/terms-of-service" className="hover:text-wine-deep transition-colors">
+              Terms of Service
+            </Link>
+            <Link to="/security-standards" className="hover:text-wine-deep transition-colors">
+              Security Standards
+            </Link>
           </div>
         </div>
       </div>

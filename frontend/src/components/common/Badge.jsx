@@ -14,14 +14,14 @@ export const Badge = ({
   };
 
   const variants = {
-    default: 'bg-wine-tint text-wine-deep border border-wine-burgundy/15',
-    wine: 'bg-wine-deep text-white shadow-wine-sm',
-    burgundy: 'bg-wine-burgundy text-white',
+    default: 'bg-brand-azureTint text-brand-azureDark border border-brand-azure/25 dark:bg-[#142838] dark:text-[#66BAFA] dark:border-[#279AF1]/30',
+    wine: 'bg-brand-obsidian text-white shadow-wine-sm dark:bg-[#279AF1] dark:text-white',
+    burgundy: 'bg-brand-azure text-white',
     sand: 'bg-sand-border/40 text-ink-charcoal border border-sand-border',
     success: 'bg-emerald-50 text-emerald-800 border border-emerald-200',
     warning: 'bg-amber-50 text-amber-800 border border-amber-200',
     error: 'bg-rose-50 text-rose-800 border border-rose-200',
-    info: 'bg-blue-50 text-blue-800 border border-blue-200',
+    info: 'bg-brand-azureTint text-brand-azureDark border border-brand-azure/30',
     outline: 'border border-sand-border text-ink-muted bg-white',
   };
 

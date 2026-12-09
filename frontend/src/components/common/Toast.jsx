@@ -8,25 +8,25 @@ export const CustomToaster = () => {
       toastOptions={{
         duration: 4000,
         style: {
-          background: '#FFFFFF',
-          color: '#231F20',
-          border: '1px solid #E8E2D5',
+          background: '#131112',
+          color: '#FFFFFF',
+          border: '1px solid #2D2B2C',
           borderRadius: '1rem',
           padding: '12px 16px',
-          boxShadow: '0 10px 30px -10px rgba(88, 17, 26, 0.12)',
+          boxShadow: '0 10px 30px -10px rgba(39, 154, 241, 0.25)',
           fontSize: '0.875rem',
-          fontFamily: "'Plus Jakarta Sans', sans-serif",
+          fontFamily: "'IBM Plex Mono', monospace",
           fontWeight: 500,
         },
         success: {
           iconTheme: {
-            primary: '#2D6A4F',
+            primary: '#279AF1',
             secondary: '#FFFFFF',
           },
         },
         error: {
           iconTheme: {
-            primary: '#58111A',
+            primary: '#EF4444',
             secondary: '#FFFFFF',
           },
         },

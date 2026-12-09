@@ -13,7 +13,7 @@ export const Button = ({
   onClick,
   ...props
 }) => {
-  const baseStyles = 'inline-flex items-center justify-center font-medium rounded-xl transition-all duration-200 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none disabled:active:scale-100 focus:outline-none focus:ring-2 focus:ring-wine-burgundy/30';
+  const baseStyles = 'inline-flex items-center justify-center font-medium rounded-xl transition-all duration-200 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none disabled:active:scale-100 focus:outline-none focus:ring-2 focus:ring-brand-azure/40';
 
   const sizes = {
     sm: 'text-xs px-3.5 py-1.5 gap-1.5 shadow-sm',
@@ -22,10 +22,10 @@ export const Button = ({
   };
 
   const variants = {
-    primary: 'bg-wine-deep text-white hover:bg-wine-burgundy shadow-wine-sm hover:shadow-wine-md',
-    secondary: 'bg-wine-tint text-wine-deep hover:bg-wine-light font-semibold',
-    outline: 'border border-sand-border bg-white text-ink-charcoal hover:border-wine-burgundy hover:text-wine-deep hover:bg-sand-surface',
-    ghost: 'text-ink-charcoal hover:bg-sand-border/50 hover:text-wine-deep',
+    primary: 'bg-brand-azure text-white hover:bg-brand-azureHover shadow-wine-sm hover:shadow-wine-md',
+    secondary: 'bg-wine-tint text-brand-azureDark hover:bg-wine-light font-semibold dark:bg-[#142838] dark:text-[#66BAFA] dark:hover:bg-[#1A3348]',
+    outline: 'border border-sand-border bg-white text-ink-charcoal hover:border-brand-azure hover:text-brand-azureDark hover:bg-sand-surface dark:hover:text-[#279AF1]',
+    ghost: 'text-ink-charcoal hover:bg-wine-tint/70 hover:text-brand-azureDark dark:hover:bg-[#142838] dark:hover:text-[#279AF1]',
     danger: 'bg-status-error text-white hover:bg-red-800 shadow-sm',
   };
 

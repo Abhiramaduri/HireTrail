@@ -16,6 +16,9 @@ const Login = lazy(() => import('../pages/Login'));
 const Register = lazy(() => import('../pages/Register'));
 const ForgotPassword = lazy(() => import('../pages/ForgotPassword'));
 const ResetPasswordConfirm = lazy(() => import('../pages/ResetPasswordConfirm'));
+const PrivacyPolicy = lazy(() => import('../pages/PrivacyPolicy'));
+const TermsOfService = lazy(() => import('../pages/TermsOfService'));
+const SecurityStandards = lazy(() => import('../pages/SecurityStandards'));
 const NotFound = lazy(() => import('../pages/NotFound'));
 
 // Job Seeker Pages (never loaded by employers or anonymous visitors)
@@ -43,6 +46,9 @@ export const AppRoutes = () => {
             <Route path="/jobs/:slug" element={<JobDetail />} />
             <Route path="/companies" element={<Companies />} />
             <Route path="/companies/:slug" element={<CompanyDetail />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="/terms-of-service" element={<TermsOfService />} />
+            <Route path="/security-standards" element={<SecurityStandards />} />
 
             {/* Job Seeker Protected Routes */}
             <Route

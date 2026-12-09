@@ -323,6 +323,12 @@ export const formatSalaryWithCurrency = (min, max, currencyCode) => {
   const curr = getCurrency(currencyCode);
   const symbol = curr.symbol;
   const locale = curr.formatLocale || 'en-US';
+  const isINR = curr.code === 'INR';
+
+  const formatLpaValue = (num) => {
+    const lakhs = num / 100000;
+    return Number.isInteger(lakhs) ? String(lakhs) : String(Number(lakhs.toFixed(1)));
+  };
 
   const formatNum = (val) => {
     if (val === null || val === undefined || val === '' || isNaN(Number(val))) return '';
@@ -331,6 +337,30 @@ export const formatSalaryWithCurrency = (min, max, currencyCode) => {
 
   const hasMin = min !== null && min !== undefined && min !== '' && !isNaN(Number(min));
   const hasMax = max !== null && max !== undefined && max !== '' && !isNaN(Number(max));
+  const minNum = hasMin ? Number(min) : null;
+  const maxNum = hasMax ? Number(max) : null;
+
+  if (isINR) {
+    if (hasMin && hasMax) {
+      if (minNum >= 100000 && maxNum >= 100000) {
+        return `${symbol}${formatLpaValue(minNum)} - ${formatLpaValue(maxNum)} LPA`;
+      }
+      const minText = minNum >= 100000 ? `${formatLpaValue(minNum)} LPA` : formatNum(minNum);
+      const maxText = maxNum >= 100000 ? `${formatLpaValue(maxNum)} LPA` : formatNum(maxNum);
+      return `${symbol}${minText} - ${maxText}`;
+    }
+    if (hasMin) {
+      return minNum >= 100000
+        ? `${symbol}${formatLpaValue(minNum)}+ LPA`
+        : `${symbol}${formatNum(minNum)}+`;
+    }
+    if (hasMax) {
+      return maxNum >= 100000
+        ? `Up to ${symbol}${formatLpaValue(maxNum)} LPA`
+        : `Up to ${symbol}${formatNum(maxNum)}`;
+    }
+    return 'Competitive';
+  }
 
   if (hasMin && hasMax) {
     return `${symbol} ${formatNum(min)} - ${formatNum(max)}`;
