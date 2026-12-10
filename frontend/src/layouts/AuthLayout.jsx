@@ -20,7 +20,7 @@ export const AuthLayout = () => {
             <Briefcase className="w-4 h-4 text-white" />
           </div>
           <span className="font-display text-xl font-bold text-wine-deep">
-            JobCrest
+            Hire<span className="text-brand-azure">Trail</span>
           </span>
         </Link>
       </div>

@@ -7,7 +7,7 @@ const SECURITY_SECTIONS = [
     id: 'session-and-token-hardening',
     title: 'Session & Token Hardening',
     summary:
-      'JobCrest eliminates high-risk persistent token patterns by separating short-lived access credentials from browser-isolated refresh cookies.',
+      'HireTrail eliminates high-risk persistent token patterns by separating short-lived access credentials from browser-isolated refresh cookies.',
     points: [
       {
         label: 'In-Memory Access Tokens',
@@ -98,10 +98,10 @@ const SECURITY_SECTIONS = [
     id: 'responsible-disclosure',
     title: 'Vulnerability Reporting & Disclosure',
     paragraphs: [
-      'If you discover a potential security issue, misconfiguration, or access-control weakness in JobCrest, please disclose it responsibly so our team can verify and remediate it promptly.',
+      'If you discover a potential security issue, misconfiguration, or access-control weakness in HireTrail, please disclose it responsibly so our team can verify and remediate it promptly.',
     ],
     callout:
-      'Report security vulnerabilities confidentially to security@jobcrest.com with steps to reproduce and impact details — avoid accessing or modifying other users’ data during testing.',
+      'Report security vulnerabilities confidentially to security@hiretrail.com with steps to reproduce and impact details — avoid accessing or modifying other users’ data during testing.',
   },
 ];
 
@@ -109,12 +109,12 @@ export const SecurityStandards = () => {
   return (
     <LegalPageLayout
       badge="Security Standards"
-      title="How JobCrest Safeguards Accounts, Resumes & Hiring"
+      title="How HireTrail Safeguards Accounts, Resumes & Hiring"
       subtitle="An architectural overview of our authentication lifecycle, file validation, role isolation, and marketplace trust protections."
       lastUpdated="December 9, 2026"
       icon={ShieldCheck}
       sections={SECURITY_SECTIONS}
-      footerNote="Found a security concern? Contact security@jobcrest.com. We investigate every good-faith report promptly."
+      footerNote="Found a security concern? Contact security@hiretrail.com. We investigate every good-faith report promptly."
     />
   );
 };

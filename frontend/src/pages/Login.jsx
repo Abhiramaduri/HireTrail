@@ -58,7 +58,7 @@ export const Login = () => {
     <div className="bg-white rounded-3xl border border-sand-border p-6 sm:p-10 shadow-wine-md space-y-6">
       <div className="text-center space-y-1.5">
         <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-wine-deep">
-          Welcome to JobCrest
+          Welcome to HireTrail
         </h2>
         <p className="text-xs sm:text-sm text-ink-muted">
           Access your executive hiring or career portal
@@ -112,7 +112,7 @@ export const Login = () => {
       </form>
 
       <div className="pt-4 border-t border-sand-border text-center text-xs text-ink-muted">
-        Don't have a JobCrest account yet?{' '}
+        Don't have a HireTrail account yet?{' '}
         <Link
           to="/register"
           className="font-bold text-wine-deep hover:text-wine-burgundy hover:underline inline-flex items-center gap-0.5"

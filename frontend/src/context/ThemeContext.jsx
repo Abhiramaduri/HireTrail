@@ -1,11 +1,13 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
 const ThemeContext = createContext(null);
-const THEME_STORAGE_KEY = 'jobcrest_theme';
+const THEME_STORAGE_KEY = 'hiretrail_theme';
 
 const getInitialTheme = () => {
   try {
-    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    const saved =
+      localStorage.getItem(THEME_STORAGE_KEY) ||
+      localStorage.getItem('jobcrest_theme');
     if (saved === 'dark' || saved === 'light') return saved;
     if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
       return 'dark';

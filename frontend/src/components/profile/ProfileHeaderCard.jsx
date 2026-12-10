@@ -121,7 +121,7 @@ export const ProfileHeaderCard = ({
 
         <p className="text-[11px] text-ink-muted">
           {missingItems.length === 0
-            ? 'Your profile is 100% complete — you stand out to top recruiters on JobCrest.'
+            ? 'Your profile is 100% complete — you stand out to top recruiters on HireTrail.'
             : 'Profiles with 80%+ completeness receive up to 4x more direct interview requests.'}
         </p>
       </div>

@@ -49,7 +49,7 @@ export const ReportModal = ({
 
       await jobsApi.reportContent(payload);
       setIsSubmitted(true);
-      toast.success('Report submitted. Thank you for helping keep JobCrest safe.');
+      toast.success('Report submitted. Thank you for helping keep HireTrail safe.');
     } catch (err) {
       console.error('Failed to submit report:', err);
       toast.error(err?.response?.data?.detail || 'Failed to submit report. Please try again.');
@@ -97,7 +97,7 @@ export const ReportModal = ({
           <div className="flex items-center gap-2 p-3 bg-wine-tint/40 border border-wine-burgundy/20 rounded-xl text-xs text-wine-deep">
             <AlertTriangle className="w-4 h-4 text-wine-burgundy flex-shrink-0" />
             <span>
-              All reports are reviewed by JobCrest administrators. False or malicious reports may result in account penalties.
+              All reports are reviewed by HireTrail administrators. False or malicious reports may result in account penalties.
             </span>
           </div>
 

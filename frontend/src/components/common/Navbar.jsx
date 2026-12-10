@@ -54,7 +54,7 @@ export const Navbar = () => {
           </div>
           <div className="flex flex-col">
             <span className="font-display text-2xl font-bold tracking-tight text-wine-deep leading-none">
-              Job<span className="text-brand-azure">Crest</span>
+              Hire<span className="text-brand-azure">Trail</span>
             </span>
             <span className="text-[10px] uppercase tracking-widest text-ink-muted font-semibold mt-0.5">
               Executive & Tech

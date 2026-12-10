@@ -103,7 +103,7 @@ export const ResetPasswordConfirm = () => {
           {isDone
             ? 'Your password has been updated successfully'
             : isTokenValid
-            ? 'Set a strong new password for your JobCrest account'
+            ? 'Set a strong new password for your HireTrail account'
             : 'We could not verify your password reset request'}
         </p>
       </div>

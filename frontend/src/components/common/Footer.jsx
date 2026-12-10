@@ -14,7 +14,7 @@ export const Footer = () => {
                 <Briefcase className="w-4 h-4 text-white" />
               </div>
               <span className="font-display text-2xl font-bold tracking-tight text-wine-deep">
-                Job<span className="text-brand-azure">Crest</span>
+                Hire<span className="text-brand-azure">Trail</span>
               </span>
             </Link>
             <p className="text-sm text-ink-muted leading-relaxed max-w-sm">

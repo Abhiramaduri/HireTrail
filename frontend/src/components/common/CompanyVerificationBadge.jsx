@@ -14,7 +14,7 @@ export const CompanyVerificationBadge = ({
       return (
         <span
           className="inline-flex items-center gap-0.5 text-status-success"
-          title="Verified Employer on JobCrest"
+          title="Verified Employer on HireTrail"
         >
           <BadgeCheck className="w-4 h-4 fill-emerald-50 text-status-success" />
         </span>
@@ -24,7 +24,7 @@ export const CompanyVerificationBadge = ({
     return (
       <span
         className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-status-success border border-emerald-200"
-        title="Verified Employer — Identity & domain verified by JobCrest"
+        title="Verified Employer — Identity & domain verified by HireTrail"
       >
         <BadgeCheck className="w-3.5 h-3.5" />
         Verified

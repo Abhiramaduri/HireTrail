@@ -67,7 +67,7 @@ export const Register = () => {
     setErrorMessage('');
     try {
       const user = await registerUser({ ...formData, otp });
-      toast.success('Account created successfully! Welcome to JobCrest 🎉');
+      toast.success('Account created successfully! Welcome to HireTrail 🎉');
       navigate(activeTab === 'employer' ? '/employer/dashboard' : '/profile');
     } catch (err) {
       const res = err?.response?.data;
@@ -97,7 +97,7 @@ export const Register = () => {
     <div className="bg-white rounded-3xl border border-sand-border p-6 sm:p-10 shadow-wine-md space-y-6">
       <div className="text-center space-y-1.5">
         <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-wine-deep">
-          {step === STEP.OTP ? 'Verify Your Email' : 'Join JobCrest'}
+          {step === STEP.OTP ? 'Verify Your Email' : 'Join HireTrail'}
         </h2>
         <p className="text-xs sm:text-sm text-ink-muted">
           {step === STEP.OTP
@@ -253,7 +253,7 @@ export const Register = () => {
       )}
 
       <div className="pt-4 border-t border-sand-border text-center text-xs text-ink-muted">
-        Already registered on JobCrest?{' '}
+        Already registered on HireTrail?{' '}
         <Link to="/login" className="font-bold text-wine-deep hover:text-wine-burgundy hover:underline">
           Sign in here
         </Link>

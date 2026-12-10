@@ -7,7 +7,7 @@ const PRIVACY_SECTIONS = [
     id: 'information-collected',
     title: 'Information We Collect',
     summary:
-      'We collect only the information needed to operate JobCrest, verify user identity, connect qualified candidates with vetted employers, and protect platform integrity.',
+      'We collect only the information needed to operate HireTrail, verify user identity, connect qualified candidates with vetted employers, and protect platform integrity.',
     points: [
       {
         label: 'Account & Verification Details',
@@ -60,7 +60,7 @@ const PRIVACY_SECTIONS = [
       'Parsed resume data populates editable form fields in your profile so you always review and confirm changes before anything is saved.',
     ],
     callout:
-      'JobCrest never sells candidate resumes or personal contact details to third-party data brokers or external advertising networks.',
+      'HireTrail never sells candidate resumes or personal contact details to third-party data brokers or external advertising networks.',
   },
   {
     id: 'data-sharing',
@@ -84,7 +84,7 @@ const PRIVACY_SECTIONS = [
     id: 'cookies-and-tokens',
     title: 'Cookies & Session Storage',
     paragraphs: [
-      'JobCrest prioritizes XSS-resilient session design instead of tracking cookies:',
+      'HireTrail prioritizes XSS-resilient session design instead of tracking cookies:',
     ],
     points: [
       {
@@ -115,7 +115,7 @@ const PRIVACY_SECTIONS = [
       },
       {
         label: 'Account & Record Removal',
-        text: 'You may request export or permanent deletion of your account data by contacting privacy@jobcrest.com.',
+        text: 'You may request export or permanent deletion of your account data by contacting privacy@hiretrail.com.',
       },
     ],
   },
@@ -125,12 +125,12 @@ export const PrivacyPolicy = () => {
   return (
     <LegalPageLayout
       badge="Privacy Policy"
-      title="How JobCrest Respects & Protects Your Data"
+      title="How HireTrail Respects & Protects Your Data"
       subtitle="Transparent practices explaining what career information we collect, why we process it, and the controls you hold over your profile, resumes, and sessions."
       lastUpdated="December 9, 2026"
       icon={FileText}
       sections={PRIVACY_SECTIONS}
-      footerNote="Questions about data handling or deletion requests? Reach our privacy team at privacy@jobcrest.com."
+      footerNote="Questions about data handling or deletion requests? Reach our privacy team at privacy@hiretrail.com."
     />
   );
 };

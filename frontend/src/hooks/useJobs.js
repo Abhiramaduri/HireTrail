@@ -117,7 +117,7 @@ export function useCreateJobMutation() {
       toast.success(
         payload.status === 'draft'
           ? 'Draft requisition saved successfully!'
-          : 'Opportunity published live on JobCrest!'
+          : 'Opportunity published live on HireTrail!'
       );
       queryClient.invalidateQueries({ queryKey: jobKeys.myPostings() });
       queryClient.invalidateQueries({ queryKey: jobKeys.lists() });

@@ -7,9 +7,9 @@ const TERMS_SECTIONS = [
     id: 'acceptance',
     title: 'Acceptance of Terms',
     summary:
-      'By accessing or creating an account on JobCrest as a visitor, job seeker, or employer representative, you agree to follow these Terms of Service and all applicable marketplace rules.',
+      'By accessing or creating an account on HireTrail as a visitor, job seeker, or employer representative, you agree to follow these Terms of Service and all applicable marketplace rules.',
     paragraphs: [
-      'You must be at least 18 years old (or the legal age of employment in your jurisdiction) and legally authorized to enter into binding agreements to maintain an active JobCrest account.',
+      'You must be at least 18 years old (or the legal age of employment in your jurisdiction) and legally authorized to enter into binding agreements to maintain an active HireTrail account.',
     ],
   },
   {
@@ -36,7 +36,7 @@ const TERMS_SECTIONS = [
     points: [
       {
         label: 'Authentic Credentials',
-        text: 'Resumes, employment histories, skills, and portfolio links uploaded to JobCrest must accurately represent your own qualifications.',
+        text: 'Resumes, employment histories, skills, and portfolio links uploaded to HireTrail must accurately represent your own qualifications.',
       },
       {
         label: 'Respectful Reviews',
@@ -91,7 +91,7 @@ const TERMS_SECTIONS = [
     id: 'moderation-and-enforcement',
     title: 'Moderation, Reporting & Termination',
     paragraphs: [
-      'JobCrest operates user reporting workflows (`Report Job` / `Report Company`), automated duplicate/spam screening, and administrative audit queues.',
+      'HireTrail operates user reporting workflows (`Report Job` / `Report Company`), automated duplicate/spam screening, and administrative audit queues.',
       'We reserve the right to hide flagged listings, unverify companies, revoke offending content, or suspend/ban accounts that violate these terms without prior notice.',
     ],
     callout:
@@ -101,7 +101,7 @@ const TERMS_SECTIONS = [
     id: 'liability-and-changes',
     title: 'Disclaimers & Updates to Terms',
     paragraphs: [
-      'JobCrest acts as a curated marketplace venue connecting candidates and employers; we do not guarantee employment offers, candidate availability, or hiring outcomes.',
+      'HireTrail acts as a curated marketplace venue connecting candidates and employers; we do not guarantee employment offers, candidate availability, or hiring outcomes.',
       'We may update these Terms from time to time to reflect new platform capabilities or legal obligations, updating the "Last updated" date at the top of this page.',
     ],
   },
@@ -116,7 +116,7 @@ export const TermsOfService = () => {
       lastUpdated="December 9, 2026"
       icon={Scale}
       sections={TERMS_SECTIONS}
-      footerNote="For legal notices or policy inquiries regarding these Terms of Service, contact legal@jobcrest.com."
+      footerNote="For legal notices or policy inquiries regarding these Terms of Service, contact legal@hiretrail.com."
     />
   );
 };

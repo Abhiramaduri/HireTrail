@@ -140,7 +140,7 @@ export const EmployerCompany = () => {
               )}
             </div>
             <p className="text-xs text-ink-muted">
-              {company?.slug ? `jobcrest.com/companies/${company.slug}` : 'Complete organization details to display on your postings'}
+              {company?.slug ? `hiretrail.com/companies/${company.slug}` : 'Complete organization details to display on your postings'}
             </p>
           </div>
         </div>

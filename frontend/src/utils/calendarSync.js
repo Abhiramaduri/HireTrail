@@ -8,7 +8,7 @@ const buildEventMetadata = (interview, overrides = {}) => {
   const start = new Date(interview.scheduled_at);
   const end = new Date(start.getTime() + 60 * 60 * 1000);
   const jobTitle = overrides.jobTitle || interview.job_title || 'Job Interview';
-  const companyName = overrides.companyName || interview.company_name || 'JobCrest Employer';
+  const companyName = overrides.companyName || interview.company_name || 'HireTrail Employer';
   const modeLabel = (interview.mode || 'virtual').replace('_', ' ');
 
   const title = `Interview: ${jobTitle} at ${companyName}`;
@@ -68,7 +68,7 @@ export const downloadInterviewIcsFile = async (interview) => {
     const url = window.URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `jobcrest-interview-${id}.ics`;
+    link.download = `hiretrail-interview-${id}.ics`;
     document.body.appendChild(link);
     link.click();
     link.remove();

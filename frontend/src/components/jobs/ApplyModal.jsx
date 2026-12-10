@@ -192,7 +192,7 @@ export const ApplyModal = ({ isOpen, onClose, job, onApplicationSuccess }) => {
                       Use saved profile resume
                     </span>
                     <span className="text-ink-subtle">
-                      Attached to your JobCrest profile (1-Click ready)
+                      Attached to your HireTrail profile (1-Click ready)
                     </span>
                   </div>
                 </label>
