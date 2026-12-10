@@ -5,8 +5,9 @@ import react from '@vitejs/plugin-react'
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
 
-  // In development use local backend; in production use Render
-  const backendTarget = env.VITE_BACKEND_TARGET || 'http://127.0.0.1:8000'
+  // Default to the deployed Render backend; override VITE_BACKEND_TARGET for local Django
+  const backendTarget = env.VITE_BACKEND_TARGET || 'https://jobcrest-rjbx.onrender.com'
+  const isHttps = backendTarget.startsWith('https://')
 
   return {
     plugins: [react()],
@@ -17,12 +18,12 @@ export default defineConfig(({ mode }) => {
         '/api': {
           target: backendTarget,
           changeOrigin: true,
-          secure: false,
+          secure: isHttps,
         },
         '/media': {
           target: backendTarget,
           changeOrigin: true,
-          secure: false,
+          secure: isHttps,
         }
       }
     }
