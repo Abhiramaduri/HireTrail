@@ -14,8 +14,15 @@ class User(AbstractUser):
         ('employer', 'Employer'),
         ('admin', 'Admin'),
     )
+    AUTH_PROVIDER_CHOICES = (
+        ('email', 'Email & Password'),
+        ('google', 'Google OAuth'),
+    )
 
     user_type = models.CharField(max_length=20, choices=USER_TYPE_CHOICES)
+    auth_provider = models.CharField(max_length=20, choices=AUTH_PROVIDER_CHOICES, default='email')
+    google_sub = models.CharField(max_length=255, blank=True, null=True, unique=True, db_index=True)
+    avatar_url = models.URLField(max_length=500, blank=True)
     phone_number = models.CharField(max_length=15, blank=True)
     is_verified = models.BooleanField(default=False)
     is_banned = models.BooleanField(default=False, db_index=True)

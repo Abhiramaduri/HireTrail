@@ -11,6 +11,8 @@ urlpatterns = [
     path('auth/verify-email/send/', views.send_verification_email_view, name='send-verification-email'),
     path('auth/verify-email/', views.verify_email_view, name='verify-email'),
     path('auth/login/', views.login_view, name='login'),
+    path('auth/oauth/config/', views.oauth_config_view, name='oauth-config'),
+    path('auth/google/', views.google_oauth_login_view, name='google-oauth'),
     path('auth/logout/', views.logout_view, name='logout'),
     path('auth/me', views.me_view, name='me'),
 

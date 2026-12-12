@@ -66,6 +66,14 @@ from .serializers import (
     UserSerializer,
 )
 from .permissions import IsCandidateProfileViewer, IsJobSeeker, IsPlatformAdmin
+from .oauth import (
+    GoogleOAuthError,
+    build_unique_username,
+    create_google_onboarding_token,
+    get_google_client_id,
+    verify_google_credentials,
+    verify_google_onboarding_token,
+)
 
 
 # ─────────────────────────────────────────────────────────
@@ -265,6 +273,156 @@ def login_view(request):
         "user": UserSerializer(user).data,
         "access": str(refresh.access_token),
     })
+    return set_refresh_cookie(response, str(refresh))
+
+
+# ─────────────────────────────────────────────────────────
+# GOOGLE OAUTH2 AUTHENTICATION
+# ─────────────────────────────────────────────────────────
+
+@api_view(['GET'])
+@permission_classes([AllowAny])
+def oauth_config_view(request):
+    """Exposes public OAuth client configuration so the frontend stays synced with backend env vars."""
+    client_id = get_google_client_id()
+    return Response({
+        'google': {
+            'enabled': bool(client_id),
+            'client_id': client_id,
+        }
+    })
+
+
+def _normalized_oauth_role(raw_role):
+    if not raw_role:
+        return None
+    normalized = str(raw_role).strip().lower()
+    if normalized == 'job_seeker':
+        normalized = 'jobseeker'
+    if normalized in ('jobseeker', 'employer'):
+        return normalized
+    return 'INVALID'
+
+
+def _find_oauth_user(google_sub, email):
+    user = User.objects.filter(google_sub=google_sub).first()
+    if user:
+        return user
+    return User.objects.filter(email__iexact=email).first()
+
+
+def _link_existing_oauth_user(user, identity):
+    update_fields = []
+    if not user.google_sub:
+        user.google_sub = identity['sub']
+        update_fields.append('google_sub')
+    if identity.get('picture') and not user.avatar_url:
+        user.avatar_url = identity['picture'][:500]
+        update_fields.append('avatar_url')
+    if not user.is_verified:
+        user.is_verified = True
+        update_fields.append('is_verified')
+    if update_fields:
+        user.save(update_fields=update_fields)
+
+
+def _create_oauth_user(identity, user_type):
+    username = build_unique_username(identity['email'], identity.get('name', ''), user_model=User)
+    user = User.objects.create_user(
+        username=username,
+        email=identity['email'],
+        password=None,
+        user_type=user_type,
+        auth_provider='google',
+        google_sub=identity['sub'],
+        avatar_url=(identity.get('picture') or '')[:500],
+        is_verified=True,
+    )
+    user.set_unusable_password()
+    user.save(update_fields=['password'])
+
+    if user_type == 'jobseeker':
+        JobSeekerProfile.objects.create(
+            user=user,
+            full_name=(identity.get('name') or user.username)[:255],
+        )
+    send_welcome_email_task.delay(user.pk)
+    return user
+
+
+@api_view(['POST'])
+@permission_classes([AllowAny])
+@throttle_classes([LoginRateThrottle])
+def google_oauth_login_view(request):
+    """
+    Authenticates or registers a user via verified Google OAuth2 identity.
+    Accepts `credential` / `id_token`, `access_token`, `code`, or a signed `onboarding_token`.
+    """
+    raw_role = request.data.get('user_type') or request.data.get('role')
+    user_type = _normalized_oauth_role(raw_role)
+    if user_type == 'INVALID':
+        return Response(
+            {'detail': 'Invalid role selection. Choose either jobseeker or employer.'},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    onboarding_token = (request.data.get('onboarding_token') or '').strip()
+    id_token = (request.data.get('credential') or request.data.get('id_token') or '').strip()
+    access_token = (request.data.get('access_token') or '').strip()
+    code = (request.data.get('code') or '').strip()
+    redirect_uri = (request.data.get('redirect_uri') or 'postmessage').strip()
+
+    try:
+        if onboarding_token:
+            identity = verify_google_onboarding_token(onboarding_token)
+        else:
+            identity = verify_google_credentials(
+                id_token=id_token or None,
+                access_token=access_token or None,
+                code=code or None,
+                redirect_uri=redirect_uri,
+            )
+    except GoogleOAuthError as exc:
+        return Response({'detail': exc.detail}, status=exc.status_code)
+
+    user = _find_oauth_user(identity['sub'], identity['email'])
+    created = False
+
+    if user:
+        if getattr(user, 'is_banned', False) or not user.is_active:
+            reason_msg = f" Reason: {user.ban_reason}" if getattr(user, 'ban_reason', '') else ""
+            return Response(
+                {'detail': f'Your account has been suspended by an administrator.{reason_msg}'},
+                status=status.HTTP_403_FORBIDDEN,
+            )
+        _link_existing_oauth_user(user, identity)
+    else:
+        if not user_type:
+            return Response(
+                {
+                    'needs_role': True,
+                    'onboarding_token': create_google_onboarding_token(identity),
+                    'profile': {
+                        'email': identity['email'],
+                        'name': identity.get('name', ''),
+                        'picture': identity.get('picture', ''),
+                    },
+                },
+                status=status.HTTP_200_OK,
+            )
+        user = _create_oauth_user(identity, user_type)
+        created = True
+
+    clear_failed_attempts(user.username, get_client_ip(request))
+    refresh = RefreshToken.for_user(user)
+    response = Response(
+        {
+            'user': UserSerializer(user).data,
+            'access': str(refresh.access_token),
+            'is_new_user': created,
+        },
+        status=status.HTTP_201_CREATED if created else status.HTTP_200_OK,
+    )
     return set_refresh_cookie(response, str(refresh))
 
 

@@ -43,10 +43,13 @@ class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = (
-            'id', 'uuid', 'username', 'email', 'user_type', 'phone_number',
-            'is_verified', 'is_banned', 'ban_reason', 'banned_at', 'created_at',
+            'id', 'uuid', 'username', 'email', 'user_type', 'auth_provider', 'avatar_url',
+            'phone_number', 'is_verified', 'is_banned', 'ban_reason', 'banned_at', 'created_at',
         )
-        read_only_fields = ('id', 'uuid', 'is_verified', 'is_banned', 'ban_reason', 'banned_at', 'created_at')
+        read_only_fields = (
+            'id', 'uuid', 'auth_provider', 'avatar_url', 'is_verified',
+            'is_banned', 'ban_reason', 'banned_at', 'created_at',
+        )
 
 class SkillSerializer(serializers.ModelSerializer):
     id = serializers.UUIDField(source='uuid', read_only=True)

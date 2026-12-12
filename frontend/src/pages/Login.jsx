@@ -5,6 +5,7 @@ import { Lock, User, AlertCircle, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import Input from '../components/common/Input';
 import Button from '../components/common/Button';
+import GoogleAuthButton from '../components/auth/GoogleAuthButton';
 import toast from 'react-hot-toast';
 
 export const Login = () => {
@@ -110,6 +111,28 @@ export const Login = () => {
           Sign In to Account
         </Button>
       </form>
+
+      <div className="relative flex items-center py-1">
+        <div className="flex-grow border-t border-sand-border" />
+        <span className="flex-shrink mx-3 text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">
+          or
+        </span>
+        <div className="flex-grow border-t border-sand-border" />
+      </div>
+
+      <GoogleAuthButton
+        label="Continue with Google"
+        onError={(msg) => setErrorMessage(msg)}
+        onSuccess={(user) => {
+          if (redirectPath) {
+            navigate(redirectPath);
+          } else if (user.user_type === 'employer') {
+            navigate('/employer/dashboard');
+          } else {
+            navigate('/jobs');
+          }
+        }}
+      />
 
       <div className="pt-4 border-t border-sand-border text-center text-xs text-ink-muted">
         Don't have a HireTrail account yet?{' '}

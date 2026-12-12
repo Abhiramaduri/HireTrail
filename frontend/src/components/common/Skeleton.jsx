@@ -5,7 +5,7 @@ export const JobCardSkeleton = ({ count = 4 }) => (
     {Array.from({ length: count }, (_, idx) => (
       <div
         key={idx}
-        className="h-44 bg-white rounded-2xl border border-sand-border p-6 skeleton"
+        className="h-44 bg-white rounded-none border border-sand-border p-6 skeleton"
       />
     ))}
   </div>

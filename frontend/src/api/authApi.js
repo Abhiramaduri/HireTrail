@@ -62,6 +62,17 @@ export const authApi = {
     const response = await axiosInstance.post('/auth/password-reset-confirm/', payload);
     return response.data;
   },
+
+  // ── Google OAuth2 ──
+  getOAuthConfig: async () => {
+    const response = await axiosInstance.get('/auth/oauth/config/');
+    return response.data;
+  },
+
+  googleLogin: async (payload) => {
+    const response = await axiosInstance.post('/auth/google/', payload);
+    return response.data;
+  },
 };
 
 export default authApi;

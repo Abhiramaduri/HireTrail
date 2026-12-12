@@ -579,7 +579,6 @@ class ResumeAutoFillCompletenessAndCoverLetterTests(TestCase):
         res_del = self.client.delete(f"/api/v1/jobseeker/cover-letters/{tpl_id}/")
         self.assertEqual(res_del.status_code, status.HTTP_204_NO_CONTENT)
 
-
     def test_logout_with_invalid_or_missing_token_returns_400_not_500(self):
         """Missing or malformed refresh token returns HTTP 400 instead of 500."""
         self.client.force_authenticate(user=self.user)
@@ -927,6 +926,173 @@ class ResumeAutoFillCompletenessAndCoverLetterTests(TestCase):
 
         res_del = self.client.delete(f"/api/v1/jobseeker/cover-letters/{tpl_id}/")
         self.assertEqual(res_del.status_code, status.HTTP_204_NO_CONTENT)
+
+
+class GoogleOAuthTests(TestCase):
+    def setUp(self):
+        from django.core.cache import cache
+        cache.clear()
+        self.client = APIClient()
+
+    def tearDown(self):
+        from django.core.cache import cache
+        cache.clear()
+
+    def test_oauth_config_reflects_server_settings(self):
+        from django.test import override_settings
+
+        with override_settings(GOOGLE_CLIENT_ID=""):
+            res = self.client.get("/api/v1/auth/oauth/config/")
+            self.assertEqual(res.status_code, status.HTTP_200_OK)
+            self.assertFalse(res.data["google"]["enabled"])
+            self.assertEqual(res.data["google"]["client_id"], "")
+
+        with override_settings(GOOGLE_CLIENT_ID="test-client-123.apps.googleusercontent.com"):
+            res = self.client.get("/api/v1/auth/oauth/config/")
+            self.assertEqual(res.status_code, status.HTTP_200_OK)
+            self.assertTrue(res.data["google"]["enabled"])
+            self.assertEqual(res.data["google"]["client_id"], "test-client-123.apps.googleusercontent.com")
+
+    def test_google_login_prompts_role_for_new_user_and_completes_onboarding(self):
+        from unittest.mock import patch
+
+        mock_identity = {
+            "sub": "google-sub-1001",
+            "email": "maya.rao@example.com",
+            "name": "Maya Rao",
+            "picture": "https://lh3.googleusercontent.com/a/avatar",
+        }
+        with patch("accounts.views.verify_google_credentials", return_value=mock_identity):
+            res_step1 = self.client.post("/api/v1/auth/google/", {"credential": "mock-jwt"})
+
+        self.assertEqual(res_step1.status_code, status.HTTP_200_OK)
+        self.assertTrue(res_step1.data.get("needs_role"))
+        onboarding_token = res_step1.data.get("onboarding_token")
+        self.assertTrue(onboarding_token)
+        self.assertEqual(res_step1.data["profile"]["email"], "maya.rao@example.com")
+
+        res_step2 = self.client.post(
+            "/api/v1/auth/google/",
+            {"onboarding_token": onboarding_token, "user_type": "jobseeker"},
+        )
+        self.assertEqual(res_step2.status_code, status.HTTP_201_CREATED)
+        self.assertIn("access", res_step2.data)
+        self.assertTrue(res_step2.data.get("is_new_user"))
+        self.assertEqual(res_step2.data["user"]["user_type"], "jobseeker")
+        self.assertEqual(res_step2.data["user"]["auth_provider"], "google")
+        self.assertTrue(res_step2.data["user"]["is_verified"])
+        self.assertIn("jobcrest_refresh_token", res_step2.cookies)
+
+        user = User.objects.get(email="maya.rao@example.com")
+        self.assertEqual(user.google_sub, "google-sub-1001")
+        self.assertFalse(user.has_usable_password())
+        self.assertTrue(JobSeekerProfile.objects.filter(user=user, full_name="Maya Rao").exists())
+
+    def test_google_register_creates_employer_directly(self):
+        from unittest.mock import patch
+
+        mock_identity = {
+            "sub": "google-sub-2002",
+            "email": "hiring@acme.io",
+            "name": "Acme Recruiter",
+            "picture": "",
+        }
+        with patch("accounts.views.verify_google_credentials", return_value=mock_identity):
+            res = self.client.post(
+                "/api/v1/auth/google/",
+                {"access_token": "mock-access-token", "user_type": "employer"},
+            )
+
+        self.assertEqual(res.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(res.data["user"]["user_type"], "employer")
+        self.assertIn("access", res.data)
+
+    def test_google_login_links_existing_unverified_account_by_email(self):
+        from unittest.mock import patch
+
+        existing = User.objects.create_user(
+            username="arjun_existing",
+            email="arjun@example.com",
+            password="StrongPassword123!",
+            user_type="jobseeker",
+            is_verified=False,
+        )
+        mock_identity = {
+            "sub": "google-sub-3003",
+            "email": "ARJUN@example.com",
+            "name": "Arjun",
+            "picture": "https://lh3.googleusercontent.com/a/arjun",
+        }
+        with patch("accounts.views.verify_google_credentials", return_value=mock_identity):
+            res = self.client.post("/api/v1/auth/google/", {"credential": "mock-jwt"})
+
+        self.assertEqual(res.status_code, status.HTTP_200_OK)
+        self.assertFalse(res.data.get("needs_role", False))
+        self.assertFalse(res.data.get("is_new_user", True))
+        existing.refresh_from_db()
+        self.assertEqual(existing.google_sub, "google-sub-3003")
+        self.assertTrue(existing.is_verified)
+        self.assertEqual(existing.avatar_url, "https://lh3.googleusercontent.com/a/arjun")
+
+    def test_google_login_blocks_banned_user(self):
+        from unittest.mock import patch
+
+        banned = User.objects.create_user(
+            username="banned_oauth",
+            email="banned.oauth@example.com",
+            password="StrongPassword123!",
+            user_type="jobseeker",
+        )
+        banned.ban(reason="Policy abuse")
+
+        mock_identity = {
+            "sub": "google-sub-4004",
+            "email": "banned.oauth@example.com",
+            "name": "Banned",
+            "picture": "",
+        }
+        with patch("accounts.views.verify_google_credentials", return_value=mock_identity):
+            res = self.client.post("/api/v1/auth/google/", {"credential": "mock-jwt"})
+
+        self.assertEqual(res.status_code, status.HTTP_403_FORBIDDEN)
+        self.assertIn("suspended", res.data["detail"].lower())
+
+    def test_google_login_rejects_invalid_role_escalation(self):
+        res = self.client.post(
+            "/api/v1/auth/google/",
+            {"credential": "mock-jwt", "user_type": "admin"},
+        )
+        self.assertEqual(res.status_code, status.HTTP_400_BAD_REQUEST)
+
+    def test_oauth_claim_validation_rejects_unverified_email_and_wrong_audience(self):
+        from django.test import override_settings
+        from accounts.oauth import _validate_google_claims, GoogleOAuthError
+
+        with override_settings(GOOGLE_CLIENT_ID="my-app-id"):
+            with self.assertRaises(GoogleOAuthError):
+                _validate_google_claims(
+                    {
+                        "iss": "https://accounts.google.com",
+                        "aud": "different-app-id",
+                        "sub": "123",
+                        "email": "u@example.com",
+                        "email_verified": "true",
+                    },
+                    ["my-app-id"],
+                )
+
+            with self.assertRaises(GoogleOAuthError):
+                _validate_google_claims(
+                    {
+                        "iss": "https://accounts.google.com",
+                        "aud": "my-app-id",
+                        "sub": "123",
+                        "email": "u@example.com",
+                        "email_verified": "false",
+                    },
+                    ["my-app-id"],
+                )
+
 
 
 

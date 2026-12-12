@@ -6,6 +6,7 @@ import { useAuth } from '../context/AuthContext';
 import authApi from '../api/authApi';
 import Input from '../components/common/Input';
 import Button from '../components/common/Button';
+import GoogleAuthButton from '../components/auth/GoogleAuthButton';
 import toast from 'react-hot-toast';
 
 // Step enum
@@ -140,6 +141,23 @@ export const Register = () => {
             </div>
           )}
 
+          <GoogleAuthButton
+            role={activeTab}
+            label={`Continue with Google as ${activeTab === 'employer' ? 'Employer' : 'Job Seeker'}`}
+            onError={(msg) => setErrorMessage(msg)}
+            onSuccess={(user) =>
+              navigate(user.user_type === 'employer' ? '/employer/dashboard' : '/profile')
+            }
+          />
+
+          <div className="relative flex items-center py-1">
+            <div className="flex-grow border-t border-sand-border" />
+            <span className="flex-shrink mx-3 text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">
+              or register with email
+            </span>
+            <div className="flex-grow border-t border-sand-border" />
+          </div>
+
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <Input
               label="Username"
@@ -209,6 +227,23 @@ export const Register = () => {
               <span>{errorMessage}</span>
             </div>
           )}
+
+          <GoogleAuthButton
+            role={activeTab}
+            label={`Continue with Google as ${activeTab === 'employer' ? 'Employer' : 'Job Seeker'}`}
+            onError={(msg) => setErrorMessage(msg)}
+            onSuccess={(user) =>
+              navigate(user.user_type === 'employer' ? '/employer/dashboard' : '/profile')
+            }
+          />
+
+          <div className="relative flex items-center py-1">
+            <div className="flex-grow border-t border-sand-border" />
+            <span className="flex-shrink mx-3 text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">
+              or register with email
+            </span>
+            <div className="flex-grow border-t border-sand-border" />
+          </div>
 
           <form onSubmit={onVerifyOtp} className="space-y-4">
             {/* 6-digit OTP input */}

@@ -74,6 +74,20 @@ export const AuthProvider = ({ children }) => {
     return data.user;
   };
 
+  const loginWithGoogle = async (payload) => {
+    const data = await authApi.googleLogin(payload);
+    if (data?.needs_role) {
+      return data;
+    }
+    setAccessToken(data.access);
+    setUser(data.user);
+    queryClient.clear();
+    return {
+      user: data.user,
+      is_new_user: Boolean(data.is_new_user),
+    };
+  };
+
   const logout = async () => {
     try {
       await authApi.logout();
@@ -107,6 +121,7 @@ export const AuthProvider = ({ children }) => {
         isLoading,
         login,
         register,
+        loginWithGoogle,
         logout,
         updateUser,
         refreshProfile: checkAuth,

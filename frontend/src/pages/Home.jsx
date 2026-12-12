@@ -265,7 +265,7 @@ export const Home = () => {
             {[1, 2, 3, 4, 5, 6].map((n) => (
               <div
                 key={n}
-                className="h-56 bg-white rounded-2xl border border-sand-border p-6 skeleton"
+                className="h-56 bg-white rounded-none border border-sand-border p-6 skeleton"
               />
             ))}
           </div>

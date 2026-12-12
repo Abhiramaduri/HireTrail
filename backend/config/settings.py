@@ -364,6 +364,17 @@ AI_TIMEOUT_SECONDS = config('AI_TIMEOUT_SECONDS', default=15, cast=int)
 
 
 # ==========================================
+# OAuth2 / Social Authentication (Google)
+# ==========================================
+GOOGLE_CLIENT_ID = config('GOOGLE_CLIENT_ID', default=config('GOOGLE_OAUTH_CLIENT_ID', default=''))
+GOOGLE_CLIENT_SECRET = config('GOOGLE_CLIENT_SECRET', default=config('GOOGLE_OAUTH_CLIENT_SECRET', default=''))
+_extra_google_client_ids = config('GOOGLE_OAUTH_ALLOWED_CLIENT_IDS', default='', cast=Csv())
+GOOGLE_OAUTH_ALLOWED_CLIENT_IDS = [
+    cid for cid in dict.fromkeys([GOOGLE_CLIENT_ID, *_extra_google_client_ids]) if cid
+]
+
+
+# ==========================================
 # Structured Logging
 # ==========================================
 LOG_LEVEL = config('LOG_LEVEL', default='INFO')

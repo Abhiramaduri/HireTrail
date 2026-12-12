@@ -84,3 +84,7 @@ services:
         value: 3/min
       - key: THROTTLE_AUTH_OTP_RATE
         value: 5/min
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false

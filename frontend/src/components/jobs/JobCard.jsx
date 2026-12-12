@@ -33,11 +33,11 @@ export const JobCard = ({
     : null;
 
   return (
-    <div className="group relative bg-white border border-sand-border rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:border-wine-burgundy hover:shadow-wine-md hover:-translate-y-1">
+    <div className="group relative flex flex-col h-full bg-white border border-sand-border rounded-none p-5 sm:p-6 transition-all duration-300 hover:border-wine-burgundy hover:shadow-wine-md hover:-translate-y-1">
       {/* Top row: Company Logo & Details + Save Bookmark */}
       <div className="flex items-start justify-between gap-4">
-        <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-xl border border-sand-border bg-sand-canvas flex items-center justify-center overflow-hidden flex-shrink-0 group-hover:border-wine-burgundy/30 transition-colors">
+        <div className="flex items-start gap-3.5 min-w-0 flex-1">
+          <div className="w-12 h-12 rounded-none border border-sand-border bg-sand-canvas flex items-center justify-center overflow-hidden flex-shrink-0 group-hover:border-wine-burgundy/30 transition-colors">
             {company.logo ? (
               <img
                 src={company.logo}
@@ -54,7 +54,7 @@ export const JobCard = ({
               </span>
             )}
           </div>
-          <div>
+          <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5">
               <h4 className="text-xs font-semibold text-ink-muted uppercase tracking-wider">
                 {company.name || 'Confidential Employer'}
@@ -67,7 +67,7 @@ export const JobCard = ({
             </div>
             <Link
               to={`/jobs/${job.slug}`}
-              className="font-display text-lg sm:text-xl font-bold text-wine-deep group-hover:text-wine-burgundy transition-colors line-clamp-1 mt-0.5"
+              className="block font-display text-base sm:text-lg font-bold text-wine-deep group-hover:text-wine-burgundy transition-colors leading-snug break-words mt-0.5"
             >
               {job.title}
             </Link>
@@ -96,7 +96,7 @@ export const JobCard = ({
       </div>
 
       {/* Meta Pills: Job Type, Remote, Location, Category */}
-      <div className="flex flex-wrap items-center gap-2 mt-4">
+      <div className="flex flex-wrap items-center gap-2 mt-4 mb-5">
         <Badge variant="default" size="sm" icon={Briefcase}>
           <span className="capitalize">{job.job_type || 'Full-time'}</span>
         </Badge>
@@ -122,7 +122,7 @@ export const JobCard = ({
 
       {/* Skills Pill Cloud (if available) */}
       {job.skills_required && job.skills_required.length > 0 && (
-        <div className="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-sand-border/60">
+        <div className="flex flex-wrap gap-1.5 -mt-2 mb-5 pt-3 border-t border-sand-border/60">
           {job.skills_required.slice(0, 4).map((sk) => (
             <span
               key={sk.id || sk.name}
@@ -140,7 +140,7 @@ export const JobCard = ({
       )}
 
       {/* Bottom Footer: Salary and Action */}
-      <div className="flex flex-wrap items-center justify-between gap-2 mt-5 pt-4 border-t border-sand-border/70 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 mt-auto pt-4 border-t border-sand-border/70 text-xs">
         <div className="flex items-center gap-1 text-wine-deep font-bold whitespace-nowrap">
           {formattedSalary.startsWith(currencyInfo.symbol) ? (
             <>
