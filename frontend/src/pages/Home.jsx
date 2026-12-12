@@ -187,10 +187,7 @@ export const Home = () => {
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
           <div>
-            <Badge variant="default" size="sm">
-              Disciplines
-            </Badge>
-            <h2 className="font-display text-3xl font-bold text-wine-deep mt-2">
+            <h2 className="font-display text-3xl font-bold text-wine-deep">
               Explore by Specialization
             </h2>
             <p className="text-xs sm:text-sm text-ink-muted mt-1">
@@ -205,7 +202,7 @@ export const Home = () => {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
           {categories.length > 0
             ? categories.slice(0, 8).map((cat) => {
                 const Icon = getCategoryIcon(cat.name);
@@ -213,19 +210,19 @@ export const Home = () => {
                   <Link
                     key={cat.id}
                     to={`/jobs?category=${cat.id}`}
-                    className="p-5 rounded-2xl bg-white border border-sand-border hover:border-wine-burgundy hover:shadow-wine-md hover:-translate-y-1 transition-all group flex flex-col justify-between h-40"
+                    className="p-5 rounded-2xl bg-white border border-sand-border hover:border-wine-burgundy hover:shadow-wine-md transition-all group flex flex-col justify-between h-44"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-wine-tint text-wine-deep flex items-center justify-center group-hover:bg-wine-deep group-hover:text-white transition-colors">
+                    <div className="w-10 h-10 rounded-xl bg-wine-tint text-wine-deep flex items-center justify-center group-hover:bg-wine-deep group-hover:text-white transition-colors flex-shrink-0">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <div>
-                      <h4 className="font-display text-lg font-bold text-ink-charcoal group-hover:text-wine-deep transition-colors">
+                    <div className="flex-1 flex items-center py-2">
+                      <h4 className="font-display text-lg font-medium leading-snug text-ink-charcoal group-hover:text-wine-deep dark:group-hover:text-white transition-colors">
                         {cat.name}
                       </h4>
-                      <p className="text-xs text-ink-muted mt-1 flex items-center gap-1">
-                        Explore openings &rarr;
-                      </p>
                     </div>
+                    <p className="text-xs text-ink-muted flex items-center gap-1 flex-shrink-0">
+                      Explore openings &rarr;
+                    </p>
                   </Link>
                 );
               })
@@ -235,19 +232,19 @@ export const Home = () => {
                 <Link
                   key={i}
                   to="/jobs"
-                  className="p-5 rounded-2xl bg-white border border-sand-border hover:border-wine-burgundy hover:shadow-wine-md hover:-translate-y-1 transition-all group flex flex-col justify-between h-40"
+                  className="p-5 rounded-2xl bg-white border border-sand-border hover:border-wine-burgundy hover:shadow-wine-md transition-all group flex flex-col justify-between h-44"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-wine-tint text-wine-deep flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-wine-tint text-wine-deep flex items-center justify-center flex-shrink-0">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <div>
-                    <h4 className="font-display text-lg font-bold text-ink-charcoal">
+                  <div className="flex-1 flex items-center py-2">
+                    <h4 className="font-display text-lg font-medium leading-snug text-ink-charcoal group-hover:text-wine-deep dark:group-hover:text-white transition-colors">
                       {name}
                     </h4>
-                    <p className="text-xs text-ink-muted mt-1">
-                      Explore openings &rarr;
-                    </p>
                   </div>
+                  <p className="text-xs text-ink-muted flex items-center gap-1 flex-shrink-0">
+                    Explore openings &rarr;
+                  </p>
                 </Link>
                 );
               })}
