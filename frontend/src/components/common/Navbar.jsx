@@ -22,6 +22,7 @@ import { useTheme } from '../../context/ThemeContext';
 import Button from './Button';
 import Badge from './Badge';
 import NotificationBell from './NotificationBell';
+import BrandLogo from './BrandLogo';
 
 export const Navbar = () => {
   const { user, role, isJobSeeker, isEmployer, isAuthenticated, logout } = useAuth();
@@ -48,19 +49,7 @@ export const Navbar = () => {
     <header className="sticky top-0 z-40 w-full bg-sand-canvas/90 backdrop-blur-md border-b border-sand-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         {/* Brand Logo */}
-        <Link to="/" className="flex items-center gap-3 group">
-          <div className="w-10 h-10 rounded-xl wine-gradient-bg flex items-center justify-center text-white shadow-wine-sm transition-transform duration-300 group-hover:scale-105">
-            <Briefcase className="w-5 h-5 text-white" />
-          </div>
-          <div className="flex flex-col">
-            <span className="font-display text-2xl font-bold tracking-tight text-wine-deep leading-none">
-              Hire<span className="text-brand-azure">Trail</span>
-            </span>
-            <span className="text-[10px] uppercase tracking-widest text-ink-muted font-semibold mt-0.5">
-              Executive & Tech
-            </span>
-          </div>
-        </Link>
+        <BrandLogo size="md" />
 
         {/* Desktop Navigation Links based on Role */}
         <nav className="hidden md:flex items-center gap-1.5 lg:gap-2">

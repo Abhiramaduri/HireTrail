@@ -1,7 +1,8 @@
 import React from 'react';
 import { Outlet, Link } from 'react-router-dom';
-import { Briefcase, ArrowLeft } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import CustomToaster from '../components/common/Toast';
+import BrandLogo from '../components/common/BrandLogo';
 
 export const AuthLayout = () => {
   return (
@@ -15,14 +16,7 @@ export const AuthLayout = () => {
         >
           <ArrowLeft className="w-4 h-4" /> Back to Home
         </Link>
-        <Link to="/" className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg wine-gradient-bg flex items-center justify-center text-white shadow-wine-sm">
-            <Briefcase className="w-4 h-4 text-white" />
-          </div>
-          <span className="font-display text-xl font-bold text-wine-deep">
-            Hire<span className="text-brand-azure">Trail</span>
-          </span>
-        </Link>
+        <BrandLogo size="sm" />
       </div>
 
       {/* Main Form Content */}

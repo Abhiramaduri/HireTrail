@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Briefcase, ShieldCheck } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
+import BrandLogo from './BrandLogo';
 
 export const Footer = () => {
   return (
@@ -9,14 +10,7 @@ export const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-4 gap-10 pb-12 border-b border-sand-border">
           {/* Brand Column */}
           <div className="md:col-span-2 lg:col-span-2 space-y-4">
-            <Link to="/" className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl wine-gradient-bg flex items-center justify-center text-white shadow-wine-sm">
-                <Briefcase className="w-4 h-4 text-white" />
-              </div>
-              <span className="font-display text-2xl font-bold tracking-tight text-wine-deep">
-                Hire<span className="text-brand-azure">Trail</span>
-              </span>
-            </Link>
+            <BrandLogo size="md" />
             <p className="text-sm text-ink-muted leading-relaxed max-w-sm">
               The premier career marketplace connecting visionary organizations with top-tier technology, design, and executive talent.
             </p>
