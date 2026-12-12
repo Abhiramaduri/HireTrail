@@ -13,6 +13,11 @@ import {
   Palette,
   Megaphone,
   Coins,
+  Layers,
+  BrainCircuit,
+  Cloud,
+  Handshake,
+  Users,
   CheckCircle,
 } from 'lucide-react';
 import { useJobsQuery, useCategoriesQuery } from '../hooks/useJobs';
@@ -45,11 +50,19 @@ export const Home = () => {
     navigate(`/jobs?${params.toString()}`);
   };
 
-  const categoryIcons = {
-    Technology: Code2,
-    Design: Palette,
-    Marketing: Megaphone,
-    Finance: Coins,
+  const getCategoryIcon = (categoryName = '') => {
+    const n = categoryName.toLowerCase();
+    if (n.includes('ui') || n.includes('ux') || n.includes('design')) return Palette;
+    if (n.includes('data') || n.includes('ai') || n.includes('ml') || n.includes('analytics')) return BrainCircuit;
+    if (n.includes('cloud') || n.includes('devops') || n.includes('infra')) return Cloud;
+    if (n.includes('security')) return ShieldCheck;
+    if (n.includes('product')) return Layers;
+    if (n.includes('software') || n.includes('engineering') || n.includes('tech') || n.includes('architecture')) return Code2;
+    if (n.includes('marketing') || n.includes('growth') || n.includes('content')) return Megaphone;
+    if (n.includes('finance') || n.includes('fintech')) return Coins;
+    if (n.includes('sales') || n.includes('partnership')) return Handshake;
+    if (n.includes('operations') || n.includes('people') || n.includes('hr')) return Users;
+    return Briefcase;
   };
 
   return (
@@ -195,7 +208,7 @@ export const Home = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {categories.length > 0
             ? categories.slice(0, 8).map((cat) => {
-                const Icon = categoryIcons[cat.name] || Briefcase;
+                const Icon = getCategoryIcon(cat.name);
                 return (
                   <Link
                     key={cat.id}
@@ -216,14 +229,16 @@ export const Home = () => {
                   </Link>
                 );
               })
-            : ['Engineering & Architecture', 'Product & Design', 'Sales & Growth', 'Operations & People'].map((name, i) => (
+            : ['Engineering & Architecture', 'Product & Design', 'Sales & Growth', 'Operations & People'].map((name, i) => {
+                const Icon = getCategoryIcon(name);
+                return (
                 <Link
                   key={i}
                   to="/jobs"
                   className="p-5 rounded-2xl bg-white border border-sand-border hover:border-wine-burgundy hover:shadow-wine-md hover:-translate-y-1 transition-all group flex flex-col justify-between h-40"
                 >
                   <div className="w-10 h-10 rounded-xl bg-wine-tint text-wine-deep flex items-center justify-center">
-                    <Briefcase className="w-5 h-5" />
+                    <Icon className="w-5 h-5" />
                   </div>
                   <div>
                     <h4 className="font-display text-lg font-bold text-ink-charcoal">
@@ -234,7 +249,8 @@ export const Home = () => {
                     </p>
                   </div>
                 </Link>
-              ))}
+                );
+              })}
         </div>
       </section>
 
